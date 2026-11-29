@@ -88,18 +88,20 @@ ExcludeArch: armv7hl
 %global __provides_exclude_from ^%{mozappdir}
 %global __requires_exclude ^(%%(find %{buildroot}%{mozappdir} -name '*.so' | xargs -n1 basename | sort -u | paste -s -d '|' -))
 
-# Betterbird release and Thunderbird ESR release-candidate build
-%global bb_release 13
-%global tb_build 3
+# Betterbird release, optional Betterbird patch level (the -pN tag
+# suffix), and Thunderbird ESR release-candidate build
+%global bb_release 14
+%global bb_patchlevel 2
+%global tb_build 1
 
 Summary:        Betterbird graphical mail and newsgroup client
 Name:           betterbird
-Version:        153.7.0
+Version:        153.8.0
 Release:        %autorelease -e bb%{bb_release}
 URL:            https://www.betterbird.eu/
 License:        MPL-2.0 OR GPL-2.0-or-later OR LGPL-2.0-or-later
 
-%global bb_tag %{version}esr-bb%{bb_release}
+%global bb_tag %{version}esr-bb%{bb_release}%{?bb_patchlevel:-p%{bb_patchlevel}}
 %global bb_series %(echo %{version} | cut -d. -f1)
 
 Source100:     bb-prep-helper.sh
