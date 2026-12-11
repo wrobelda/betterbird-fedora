@@ -90,13 +90,13 @@ ExcludeArch: armv7hl
 
 # Betterbird release, Betterbird patch level (N in the -pN tag suffix,
 # or 0 for a tag without it), and Thunderbird ESR release-candidate build
-%global bb_release 14
-%global bb_patchlevel 2
+%global bb_release 15
+%global bb_patchlevel 0
 %global tb_build 1
 
 Summary:        Betterbird graphical mail and newsgroup client
 Name:           betterbird
-Version:        153.8.0
+Version:        153.9.0
 Release:        %autorelease -e bb%{bb_release}
 URL:            https://www.betterbird.eu/
 License:        MPL-2.0 OR GPL-2.0-or-later OR LGPL-2.0-or-later
