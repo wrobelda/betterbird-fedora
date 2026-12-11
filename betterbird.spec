@@ -73,9 +73,6 @@ ExcludeArch: armv7hl
 %global toolchain clang
 %endif
 
-# Fedora version number from which no extra Wayland package is built and Wayland is default, F40+.
-%global only_wayland %[0%{?fedora} || 0%{?rhel} >= 10]
-
 # Where to place node-stdout-nonblocking-wrapper for build.
 %if 0%{?fedora} >= 41 || 0%{?rhel} >= 11
 # RPM 4.20 defines %builddir
@@ -117,8 +114,6 @@ Source10:       thunderbird-mozconfig
 Source12:       betterbird-redhat-default-prefs.js
 Source21:       betterbird.sh.in
 Source25:       eu.betterbird.Betterbird-symbolic.svg
-Source28:       betterbird-wayland.sh.in
-Source29:       betterbird-wayland.desktop
 Source32:       node-stdout-nonblocking-wrapper
 
 Patch418:       mozilla-1512162.patch
@@ -209,10 +204,6 @@ Suggests:       betterbird-librnp-rnp%{?_isa}
 
 Suggests:       u2f-hidraw-policy
 
-%if %{only_wayland}
-Obsoletes:      betterbird-wayland < 115.11.0-1
-%endif
-
 %description
 Betterbird is a fine-tuned version of Mozilla Thunderbird, Thunderbird on
 steroids, if you will.
@@ -233,18 +224,6 @@ The betterbird-librnp-rnp package contains an OpenPGP implementation
 based on RNP.
 %files librnp-rnp
 %{mozappdir}/librnp.so
-
-%if ! %{only_wayland}
-%package wayland
-Summary: Betterbird Wayland launcher.
-Requires: %{name}
-%description wayland
-The betterbird-wayland package contains launcher and desktop file
-to run Thunderbird natively on Wayland.
-%files wayland
-%{_bindir}/betterbird-wayland
-%attr(644,root,root) %{_datadir}/applications/mozilla-betterbird-wayland.desktop
-%endif
 
 %if %{enable_mozilla_crashreporter}
 %global moz_debug_prefix %{_prefix}/lib/debug
@@ -368,11 +347,7 @@ echo "ac_add_options --disable-crashreporter" >> .mozconfig
 
 echo 'export NODEJS="%{nodewrapperdir}/node-stdout-nonblocking-wrapper"' >> .mozconfig
 
-%if %{only_wayland}
 echo 'export MOZ_APP_REMOTINGNAME=eu.betterbird.Betterbird' >> .mozconfig
-%else
-echo 'export MOZ_APP_REMOTINGNAME=eu.betterbird.Betterbird' >> .mozconfig
-%endif
 # https://bugzilla.redhat.com/show_bug.cgi?id=2239046
 # with clang 17 upstream's detection fails, so let's just tell it
 # where to look
@@ -530,20 +505,9 @@ done
            %{buildroot}%{_datadir}/icons/hicolor/symbolic/apps
 
 
-%if ! %{only_wayland}
-desktop-file-install --vendor mozilla \
-  --dir $RPM_BUILD_ROOT%{_datadir}/applications \
-  %{SOURCE20}
-# wayland desktop file only for older fedoras
-desktop-file-install --vendor mozilla \
-  --dir $RPM_BUILD_ROOT%{_datadir}/applications \
-  %{SOURCE29}
-%else
-#eu.betterbird.Betterbird for F40+
 desktop-file-install \
   --dir $RPM_BUILD_ROOT%{_datadir}/applications \
   thunderbird-patches/metadata/eu.betterbird.Betterbird.desktop
-%endif
 
 
 # set up the betterbird start script
@@ -558,16 +522,9 @@ sed -i -e 's|%FLATPAK_ENV_VARS%|export TMPDIR="$XDG_CACHE_HOME/tmp"|' %{buildroo
 sed -i -e 's|%FLATPAK_ENV_VARS%||' %{buildroot}%{_bindir}/betterbird
 %endif
 
-# Enable wayland by default on f40+
-# Overridable for rhbz#2283993 https://bugzilla.mozilla.org/show_bug.cgi?id=1898476
-%if %{only_wayland}
-sed -i -e 's,__WAYLAND_X11_PLACEHOLDER__,export MOZ_ENABLE_WAYLAND="${MOZ_ENABLE_WAYLAND:-1}",g' $RPM_BUILD_ROOT/%{_bindir}/betterbird 
-%else
-sed -i -e 's,__WAYLAND_X11_PLACEHOLDER__,,g' $RPM_BUILD_ROOT/%{_bindir}/betterbird 
-%{__cat} %{SOURCE28} | %{__sed} -e 's,__PREFIX__,%{_prefix},g' > \
-        %{buildroot}%{_bindir}/betterbird-wayland
-%{__chmod} 755 %{buildroot}%{_bindir}/betterbird-wayland
-%endif
+# Enable Wayland by default; MOZ_ENABLE_WAYLAND=0 overrides it
+# (rhbz#2283993, https://bugzilla.mozilla.org/show_bug.cgi?id=1898476)
+sed -i -e 's,__WAYLAND_X11_PLACEHOLDER__,export MOZ_ENABLE_WAYLAND="${MOZ_ENABLE_WAYLAND:-1}",g' $RPM_BUILD_ROOT/%{_bindir}/betterbird
 
 # set up our default preferences
 %{__cat} %{SOURCE12} | %{__sed} -e 's,THUNDERBIRD_RPM_VR,%{version}-%{release},g' \
