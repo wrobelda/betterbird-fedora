@@ -240,7 +240,6 @@ This package provides debug information for XULRunner, for use by
 Mozilla's crash reporter servers.  If you are trying to locally
 debug %{name}, you want to install %{name}-debuginfo instead.
 %files -n %{crashreporter_pkg_name} -f debugcrashreporter.list
-%defattr(-,root,root)
 %endif
 
 %prep
@@ -606,23 +605,7 @@ appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/*.appdata
 
 #===============================================================================
 
-%post
-update-desktop-database &> /dev/null || :
-touch --no-create %{_datadir}/icons/hicolor &>/dev/null || :
-
-%postun
-update-desktop-database &> /dev/null || :
-if [ $1 -eq 0 ] ; then
-    touch --no-create %{_datadir}/icons/hicolor &>/dev/null
-    gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
-fi
-
-%posttrans
-gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
-
-#===============================================================================
 %files -f %{name}.lang
-%defattr(-,root,root,-)
 %attr(755,root,root) %{_bindir}/betterbird
 %{_datadir}/metainfo/*.appdata.xml
 %attr(644,root,root) %{_datadir}/applications/eu.betterbird.Betterbird.desktop
