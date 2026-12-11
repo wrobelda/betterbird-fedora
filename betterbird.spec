@@ -122,22 +122,6 @@ Source29:       betterbird-wayland.desktop
 Source32:       node-stdout-nonblocking-wrapper
 
 Patch418:       mozilla-1512162.patch
-# gcc 12 build fix patches
-Patch422:       0001-GLIBCXX-fix-for-GCC-12.patch
-Patch425:       build-disable-elfhack.patch
-
-# Build patches
-Patch32:        build-rust-ppc64le.patch
-Patch35:        build-ppc-jit.patch
-
-# Fixing missing cacheFlush when JS_CODEGEN_NONE is used (s390x)
-Patch44:        build-arm-libopus.patch
-Patch71:        0001-GLIBCXX-fix-for-GCC-12.patch
-Patch78:        firefox-i686-build.patch
-# PROTOBUF_MUSTTAIL return ...  error: cannot tail-call: target is not able to optimize the call into a sibling call
-Patch82:        build-s390x-protobuf-musttail.patch
-# Build failure on rawhide of wrongly defined SYS_SECCOMP
-Patch83:        build-seccomp.patch
 
 # PPC fix
 
@@ -288,12 +272,6 @@ debug %{name}, you want to install %{name}-debuginfo instead.
 %patch -P 418 -p1 -b .mozbz-1512162
 %patch -P 402 -p1 -b .526293
 %patch -P 406 -p1 -b .1170092-etc-conf
-%patch -P 422 -p1 -b .0001-GLIBCXX-fix-for-GCC-12
-%patch -P44 -p1 -b .build-arm-libopus
-%patch -P71 -p1 -b .0001-GLIBCXX-fix-for-GCC-12
-%patch -P78 -p1 -b .firefox-i686
-#%%patch -P82 -p1 -b .build-s390x-protobuf-musttail
-%patch -P83 -p1 -b .build-seccomp
 
 
 
