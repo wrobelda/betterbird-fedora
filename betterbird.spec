@@ -212,14 +212,11 @@ Suggests:       betterbird-librnp-rnp%{?_isa}
 Suggests:       u2f-hidraw-policy
 
 %description
-Betterbird is a fine-tuned version of Mozilla Thunderbird, Thunderbird on
-steroids, if you will.
-Betterbird is better than Thunderbird in three ways: It contains new
-features exclusive to Betterbird, it contains bug fixes exclusive to
-Betterbird and it contains fixes that Thunderbird may ship at a later stage.
-Betterbird is a soft fork of Mozilla Thunderbird, closely following the
-Thunderbird releases, therefore avoiding the mistakes of other forks which
-quickly lost track of upstream Thunderbird.
+Betterbird is a mail and newsgroup client based on Mozilla Thunderbird ESR.
+It is a soft fork that closely follows the Thunderbird releases, and it
+adds features and bug fixes that Thunderbird does not have or may ship
+only in a later release.
+
 %package librnp-rnp
 Summary: OpenPGP implementation for Betterbird based on RNP
 Requires: %{name}%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
