@@ -104,11 +104,18 @@ License:        MPL-2.0 OR GPL-2.0-or-later OR LGPL-2.0-or-later
 Source100:     bb-prep-helper.sh
 Source102:     https://github.com/Betterbird/thunderbird-patches/archive/%{bb_tag}/thunderbird-patches-%{bb_tag}.tar.gz
 Source0:        https://archive.mozilla.org/pub/thunderbird/candidates/%{version}esr-candidates/build%{tb_build}/source/thunderbird-%{version}esr.source.tar.xz
+# Mozilla's language packs for this Thunderbird build, converted to
+# Betterbird branding by langpack-conv.sh. To regenerate, run
+# "make sources" with the Makefile from this package's repository.
 %if %{build_langpacks}
 Source1:        betterbird-langpacks-%{version}esr-build%{tb_build}.tar.xz
 %endif
 Source3:        get-calendar-langpacks.sh
+# Vendored crates for building cbindgen; created by gen_cbindgen-vendor.sh
 Source4:        cbindgen-vendor.tar.xz
+Source5:        langpack-conv.sh
+Source6:        Makefile
+Source7:        gen_cbindgen-vendor.sh
 
 Source10:       thunderbird-mozconfig
 Source12:       betterbird-redhat-default-prefs.js
